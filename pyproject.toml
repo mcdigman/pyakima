@@ -100,10 +100,11 @@ dev = [
 # Sphinx HTML documentation build (docs/). Built locally with
 # `make -C docs html` and in CI by .github/workflows/docs.yml. autodoc imports
 # pyakima, so numpy/numba come in transitively via the base install.
+# Docs environment is currently unsolvable for python < 3.13
 docs = [
-    "sphinx>=7.0",
-    "furo",
-    "myst-parser",
+    "sphinx>=7.0; python_version >= '3.13'",
+    "furo; python_version >= '3.13'",
+    "myst-parser; python_version >= '3.13'",
 ]
 # Optional runtime backends for the scripts in the pyakima.demos subpackage
 # (pyakima/demos/). speed_demo.py skips individual optional backends at runtime
